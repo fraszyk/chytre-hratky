@@ -697,6 +697,9 @@ svg .plna{fill:var(--ink);pointer-events:none}
 .mst .dh-hlaseni{ border-top: 2px solid var(--tecka); padding-top: 10px; }
 .mst .uk-postava{ touch-action: none; }
 .mst .uk-postava.drzim::after{ content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 5px solid var(--hrozen); animation: m_drz 1s linear forwards; }
+.mst{ --dh-btn: clamp(50px, 7.5vmin, 62px); }
+.mst .lista{ padding-right: calc(var(--dh-btn) + 12px); }
+.mst .start .rodic{ right: calc(max(16px, env(safe-area-inset-right, 0px)) + var(--dh-btn) + 12px); top: calc(10px + env(safe-area-inset-top, 0px)); }
 .mst .m-skryte{ visibility: hidden; opacity: 0; }
 .mst .m-karty{ transition: opacity .3s; }
 .mst .m-karty .m-karta{ min-width: clamp(100px, 16vmin, 150px); min-height: clamp(100px, 16vmin, 150px); }
@@ -889,7 +892,7 @@ svg .plna{fill:var(--ink);pointer-events:none}
 .mst .h-cas.h-bezi i{ transform: scaleX(0); transition: transform 3s linear; }
 .mst .h-zm-dole{ min-height: clamp(104px, 18vmin, 170px); display: flex; justify-content: center; }
 .mst .h-zm-volby{ animation: m_hupsni .4s; }
-.mst .h-blu{ --k: max(64px, min(160px, (100cqw - 40px) / var(--n), (100cqh - 40px) / var(--n)));
+.mst .h-blu{ --k: max(44px, min(160px, (100cqw - 40px) / var(--n), (100cqh - 40px) / var(--n)));
   position: relative; width: calc(var(--k) * var(--n)); height: calc(var(--k) * var(--n)); padding: 0; border-radius: 12px;
   display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), 1fr);
   touch-action: none; overflow: hidden; background: #FFF8E8; }
@@ -1245,6 +1248,9 @@ svg .plna{fill:var(--ink);pointer-events:none}
 .mst .t-mlade{ font-size: clamp(46px, 7vmin, 62px); }
 .mst .t-pk > .t-doba{ border-radius: 14px; }
 .mst .t-pk .t-doba-e{ font-size: .62em; }
+@media (max-width: 560px) and (orientation: portrait){.mst .t-medved{ width: min(100%, 86vw, 52vh * 400 / 520); }
+.mst .t-telo-oblec .t-medved{ width: min(100%, 78vw, 46vh * 400 / 520); }
+}
 .mst .z2-hra{ display: flex; justify-content: center; }
 .mst .z2-pust{ position: relative; flex: none; width: clamp(140px, 24vmin, 200px); height: clamp(140px, 24vmin, 200px); padding: 0; border-radius: 50%;
   background: var(--slunce); display: grid; place-items: center; font-size: clamp(74px, 13vmin, 112px); }
@@ -1386,6 +1392,11 @@ svg .plna{fill:var(--ink);pointer-events:none}
 .mst .m2-pridana .m2-tecka{ background: var(--nebe); animation: m_pop .35s; }
 .mst .m2-plny{ animation: m_pop .5s; }
 .mst .m2-plny .m2-pridana .m2-tecka{ background: var(--trava); }
+@media (max-width: 560px){.mst .m2-jezirko,.mst .m2-jezirko.m2-dlouha{ --sl: 4; --s: min(84px, calc((100vw - 100px) / 4)); padding: 86px 12px 20px; }
+.mst .m2-kamen{ height: max(64px, calc(var(--s) * .86)); }
+.mst .m2-kc{ font-size: clamp(26px, 8vw, 40px); }
+.mst .m2-ramec{ --c: min(100px, calc((100vw - 32px - 32px - 4 * 8px) / 5)); padding: 12px; }
+}
 .mst .e2-medvidek{ display: block; width: 100%; height: 100%; }
 .mst .e2-medvedi .e2-volba-med{ padding: 8px; min-width: 0; min-height: 0; width: clamp(130px, 24vmin, 210px); height: clamp(130px, 24vmin, 210px); box-sizing: border-box; }
 .mst .e2-medvedi.e2-n4 .e2-volba-med{ width: clamp(120px, 20vmin, 180px); height: clamp(120px, 20vmin, 180px); }
@@ -1589,6 +1600,11 @@ svg .plna{fill:var(--ink);pointer-events:none}
 .mst .l-vm-volby{ display: flex; gap: clamp(10px, 2vmin, 18px); justify-content: center; }
 .mst .l-vm-volba{ width: var(--v); height: var(--v); min-width: 0; min-height: 0; padding: 10px; box-sizing: border-box; }
 .mst .l-vm-volba .tvar{ width: 100%; height: 100%; pointer-events: none; }
+@container (max-width: 560px){.mst .l-rb{ --b: max(48px, (100cqw - 72px) / 5); }
+.mst .l-sud{ --g: 10px; --pal: max(48px, (100cqw - (var(--n) - 1) * 10px - 24px) / var(--n)); }
+.mst .l-vm{ --g: 10px; --v: max(48px, (100cqw - 3 * 10px - 24px) / 4); }
+.mst .l-vm-volby,.mst .l-paleta{ flex-wrap: wrap; justify-content: center; }
+}
 .mst.stage{flex:1 1 auto;align-self:stretch;width:100%;min-height:0;margin:0!important;box-sizing:border-box;background:none}
 </style>
 
@@ -1993,12 +2009,19 @@ const maHlas='speechSynthesis' in window;
 function najdiHlas(){if(!maHlas)return;const v=speechSynthesis.getVoices().filter(x=>/^cs/i.test(x.lang));hlasCZ=v.find(x=>/premium|enhanced|vylepš/i.test(x.name))||v[0]||null}
 if(maHlas){najdiHlas();speechSynthesis.onvoiceschanged=najdiHlas}
 function klicVety(t,en){const s=(en?'en|':'z|')+t;let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
-let nahravky=null,chunky=[],genV=0,zdrojV=null,konecV=null;const cacheV=new Map();
-(async()=>{try{const r=await fetch('audio/index.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();
-  chunky=await Promise.all(j.soubory.map(f=>fetch('audio/'+f).then(x=>{if(!x.ok)throw new Error(f);return x.arrayBuffer()})));nahravky=j.k}catch(e){nahravky=null}})();
+/* Nahrávky se NEnačítají všechny do paměti (140 MB iPad nezvládne, hlavně offline): při startu jen seznam,
+   balíčky po ~1 MB až když je věta potřeba (offline je podává service worker z úložiště). */
+let nahravky=null,souboryV=[],chybaV=null,genV=0,zdrojV=null,konecV=null;const cacheV=new Map(),balicky=new Map();
+(async()=>{try{const r=await fetch('audio/index.json',{cache:'no-cache'});if(!r.ok){chybaV='seznam nahrávek '+r.status;return}const j=await r.json();
+  souboryV=j.soubory;nahravky=j.k}catch(e){nahravky=null;chybaV=String(e&&e.message||e)}})();
+function balicek(c){if(balicky.has(c))return balicky.get(c);
+  const p=fetch('audio/'+souboryV[c]).then(x=>{if(!x.ok)throw new Error(souboryV[c]+' '+x.status);return x.arrayBuffer()});
+  balicky.set(c,p);p.catch(e=>{balicky.delete(c);chybaV=String(e&&e.message||e)});
+  if(balicky.size>6)balicky.delete(balicky.keys().next().value);return p}
 function zastavHlas(){genV++;if(zdrojV){try{zdrojV.onended=null;zdrojV.stop()}catch(e){}zdrojV=null}try{if(maHlas)speechSynthesis.cancel()}catch(e){}if(konecV){const f=konecV;konecV=null;f()}}
 async function bufferV(k){if(cacheV.has(k))return cacheV.get(k);const[c,o,l]=nahravky[k];
-  const ab=await new Promise((res,rej)=>{const p=ac.decodeAudioData(chunky[c].slice(o,o+l),res,rej);if(p&&p.then)p.then(res,rej)});
+  const data=(await balicek(c)).slice(o,o+l);
+  const ab=await new Promise((res,rej)=>{const p=ac.decodeAudioData(data,res,rej);if(p&&p.then)p.then(res,rej)});
   cacheV.set(k,ab);if(cacheV.size>150)cacheV.delete(cacheV.keys().next().value);return ab}
 function hrajV(ab){return new Promise(res=>{const s=ac.createBufferSource();s.buffer=ab;s.connect(ac.destination);zdrojV=s;konecV=res;let h=false;const f=()=>{if(h)return;h=true;if(zdrojV===s){zdrojV=null;konecV=null}res()};s.onended=f;setTimeout(f,ab.duration*1000+600);s.start()})}
 let hlasEN=null;
@@ -2008,6 +2031,7 @@ function ttsV(t,en){return new Promise(res=>{konecV=res;if(!maHlas){setTimeout(r
   let h=false;const f=()=>{if(!h){h=true;res()}};
   try{const u=new SpeechSynthesisUtterance(t);u.lang=en?'en-US':'cs-CZ';const hv=en?hlasEN:hlasCZ;if(hv)u.voice=hv;u.rate=en?.8:.92;u.pitch=1.1;u.onend=f;u.onerror=f;setTimeout(f,1800+95*t.length);speechSynthesis.speak(u)}catch(e){res()}})}
 function zapisChybi(t){try{const k='hratky-chybi',a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(t)){a.push(t);localStorage.setItem(k,JSON.stringify(a.slice(-400)))}}catch(e){}}
+function diagZvuku(){return `zvuk ${ac?ac.state:'není'}, relace ${navigator.audioSession?navigator.audioSession.type:'–'}, hlas ${stav.hlas?'zapnutý':'vypnutý'}, nahrávky ${nahravky?Object.keys(nahravky).length+' v '+souboryV.length+' balíčcích, načteno '+balicky.size:'nenačteny'}${chybaV?', chyba: '+chybaV:''}, hlas tabletu ${hlasCZ?hlasCZ.name:'nenalezen'}, ${navigator.onLine?'online':'offline'}`}
 /* rekni přijme text i pole vět (každá věta = jedna nahrávka); vrací Promise<true> po dořečení, <false> po přerušení */
 function rekni(t,{zobraz=true}={}){
   const vety=[t].flat(3).filter(x=>x!=null&&x!=='').map(x=>typeof x==='object'?{t:String(x.t).trim(),en:!!(x.en||x.lang==='en')}:{t:String(x).trim(),en:false}).filter(x=>x.t);
@@ -3452,7 +3476,7 @@ pridejModul({
 /* ---------- panel pro rodiče (podržet ⚙️) ---------- */
 let resetKrok=0;
 /* hlášení chyb a nápadů: společný modul všech Davídkových her (~/Documents/Davidkovy-hry-spolecne/hlaseni.js) */
-const VERZE_HRY='2026-11-18 11:25';
+const VERZE_HRY='2026-11-27 10:55';
 Hlaseni.init({hra:'Chytré hrátky',hra_id:'chytre-hratky',verze:VERZE_HRY,klicPrefix:'hratky',onOk:()=>zvuk.mini()});
 function otevriRodice(){
   const p=$('#rodicePanel');
@@ -3475,6 +3499,7 @@ function otevriRodice(){
       <p>Zvuky zvířat a nástrojů pocházejí z volně licencovaných zdrojů (CC0 a public domain). Poděkování za nahrávky pod licencí CC BY, všechny upravené:</p>
       <p>Prasátko: „Pig grunt“, erdie (freesound.org, přes Wikimedia Commons), CC BY 3.0 · Opička: „Pant-hoot call made by a male chimpanzee“, Pawel Fedurek et al. (přes Wikimedia Commons), CC BY 4.0 · Klavír: „Piano G“, pinkyfinger (freesound.org, přes Wikimedia Commons), CC BY 2.5 · Xylofon: „Xylophone jingle“, spazzo_1493 (freesound.org, přes Wikimedia Commons), CC BY 3.0.</p>
       <p>Chybějící nahrávky (zatím mluví tablet): <span id="chybi"></span></p>
+      <p style="font-size:15px">Diagnostika zvuku: <span id="diagZvuk"></span></p>
     </details>
     <div class="tlacitka">
       <button type="button" class="nalepka velke" id="btnFull">Celá obrazovka</button>
@@ -3482,7 +3507,8 @@ function otevriRodice(){
       <button type="button" class="nalepka velke zelene" id="btnZavrit">Zavřít</button>
     </div></div>`;
   try{const ch=JSON.parse(localStorage.getItem('hratky-chybi')||'[]');p.querySelector('#chybi').textContent=ch.length?ch.length+' vět':'žádné'}catch(e){}
-  Hlaseni.napoj(p,{kde,posledniVeta:(posledni||[]).map(x=>x.t||x).join(' ')});
+  p.querySelector('#diagZvuk').textContent=diagZvuku();
+  Hlaseni.napoj(p,{kde,posledniVeta:(posledni||[]).map(x=>x.t||x).join(' '),extra:{zvuk:diagZvuku()}});
   const jm=p.querySelector('#jmeno');jm.value=stav.jmeno||'';jm.oninput=()=>{stav.jmeno=jm.value;uloz()};
   p.querySelectorAll('[data-vse]').forEach(b=>b.onclick=()=>{const v=+b.dataset.vse;MODULY.forEach(m=>mStav(m.id).uroven=Math.min(v,m.maxUroven));uloz();otevriRodice()});
   const ur=p.querySelector('#urovne');
@@ -7289,8 +7315,8 @@ window.ZVUKY_DATA = {
         ${hit('usi', '<circle cx="100" cy="54" r="54"/>')}${hit('usi', '<circle cx="300" cy="54" r="54"/>')}
         ${hit('hlava', '<circle cx="200" cy="140" r="114"/>')}
         ${hit('oci', '<circle cx="156" cy="118" r="40"/>')}${hit('oci', '<circle cx="244" cy="118" r="40"/>')}
-        ${hit('pusa', '<ellipse cx="200" cy="216" rx="60" ry="28"/>')}
-        ${hit('nos', '<ellipse cx="200" cy="170" rx="46" ry="30"/>')}
+        ${hit('pusa', '<ellipse cx="200" cy="226" rx="64" ry="39"/>')}
+        ${hit('nos', '<ellipse cx="200" cy="168" rx="52" ry="39"/>')}
       </g></svg>`;
   }
 
